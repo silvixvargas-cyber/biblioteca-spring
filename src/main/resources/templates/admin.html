@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de administrador</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f1ea;margin:0;padding:20px;color:#222}
+.caja{max-width:950px;margin:0 auto}
+h1{color:#8a3b12;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.tabs{margin:14px 0}
+.tabs a{display:inline-block;padding:7px 12px;border:1px solid #8a3b12;border-radius:6px;color:#8a3b12;text-decoration:none;margin:0 6px 6px 0;font-size:14px}
+.tabs a.on{background:#8a3b12;color:#fff}
+textarea{width:100%;height:480px;font-family:Consolas,monospace;font-size:13px;padding:10px;box-sizing:border-box}
+button{padding:9px 22px;border:0;border-radius:6px;background:#8a3b12;color:#fff;font-size:15px;cursor:pointer}
+.ok{color:#1a7a3a}
+.aviso{color:#8a5a00;background:#fff3cd;padding:8px 12px;border-radius:6px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="caja">
+  <div class="top">
+    <h1>Panel de administrador</h1>
+    <div><a th:href="@{/}">Ver página</a> · <a th:href="@{/admin/salir}">Salir</a></div>
+  </div>
+
+  <div class="tabs">
+    <a th:each="a : ${archivos}" th:href="@{/admin/editor(f=${a})}" th:text="${a}"
+       th:classappend="${a == actual} ? 'on'">archivo</a>
+  </div>
+
+  <p class="ok" th:if="${msg}" th:text="${msg}"></p>
+  <p class="aviso" th:if="${esJava}">Los cambios en archivos .java se aplican cuando vuelves a ejecutar el proyecto en NetBeans.</p>
+
+  <form th:action="@{/admin/guardar}" method="post">
+    <input type="hidden" name="csrf" th:value="${csrf}">
+    <input type="hidden" name="f" th:value="${actual}">
+    <textarea name="codigo" spellcheck="false" th:text="${codigo}"></textarea>
+    <p><button type="submit" th:disabled="${!existe}">Guardar cambios</button></p>
+  </form>
+</div>
+</body>
+</html>

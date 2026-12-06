@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca</title>
+<style>
+body{margin:0;background:#f6f1e7;color:#2b2118;font-family:Georgia,serif}
+header{text-align:center;padding:36px 20px 8px}
+h1{margin:0;color:#8a3b12;font-size:42px}
+header p{color:#7a6a58}
+.nuevo-btn{font:inherit;font-size:15px;padding:9px 20px;border:0;border-radius:8px;background:#8a3b12;color:#fff;cursor:pointer;margin-top:6px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px}
+.filtros a{padding:6px 14px;border-radius:99px;border:1px solid #7a6a58;color:#2b2118;text-decoration:none;font-size:14px}
+.filtros a.on{background:#8a3b12;color:#fff;border-color:#8a3b12}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;max-width:1000px;margin:0 auto;padding:10px 20px 50px}
+.book{background:#fffaf0;border-radius:10px;padding:14px;text-decoration:none;color:inherit;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.cover{aspect-ratio:2/3;border-radius:4px 8px 8px 4px;display:flex;flex-direction:column;justify-content:space-between;padding:16px;color:#fff;border-left:8px solid rgba(0,0,0,.3)}
+.cover b{font-size:20px}
+.cover span{font-size:12px;opacity:.85}
+.meta{margin-top:10px;font-size:13px;color:#7a6a58}
+.meta strong{display:block;color:#2b2118;font-size:15px}
+dialog{border:0;border-radius:10px;padding:26px;width:min(480px,92vw);background:#fffdf6;color:#2b2118;font-family:Georgia,serif}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h2{margin:0 0 14px;color:#8a3b12}
+dialog label{display:block;font-size:14px;margin:10px 0 4px;color:#7a6a58}
+dialog input,dialog textarea{width:100%;font:inherit;font-size:15px;padding:8px;border:1px solid #bdae98;border-radius:6px;box-sizing:border-box}
+dialog textarea{min-height:140px;resize:vertical}
+.acciones{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.acciones button{font:inherit;padding:8px 18px;border-radius:6px;border:0;cursor:pointer}
+.acciones .ok{background:#8a3b12;color:#fff}
+.acciones .no{background:#e3d9c8;color:#2b2118}
+</style>
+</head>
+<body>
+<header>
+  <h1>Biblioteca</h1>
+  <p>Elige un libro y lee su página de muestra.</p>
+  <button type="button" class="nuevo-btn" onclick="document.getElementById('nuevo').showModal()">+ Colocar Nuevo Libro</button>
+  <div style="margin-top:10px"><a th:href="@{/admin}" style="color:#7a6a58;font-size:13px">Admin</a></div>
+</header>
+
+<nav class="filtros">
+  <a th:href="@{/}" th:classappend="${actual == null} ? 'on'">Todos</a>
+  <a th:each="g : ${generos}" th:href="@{/(genero=${g})}" th:text="${g}"
+     th:classappend="${g == actual} ? 'on'">Género</a>
+</nav>
+
+<main class="grid">
+  <a class="book" th:each="l : ${libros}" th:href="@{/libro/{id}(id=${l.id})}">
+    <div class="cover" th:style="'background:' + ${l.color}">
+      <b th:text="${l.titulo}">Título</b>
+      <span th:text="${l.autor}">Autor</span>
+    </div>
+    <div class="meta">
+      <strong th:text="${l.titulo}">Título</strong>
+      <span th:text="${l.genero} + ' · 1 página'">Género</span>
+    </div>
+  </a>
+</main>
+
+<dialog id="nuevo">
+  <form th:action="@{/libro/nuevo}" method="post">
+    <h2>Colocar nuevo libro</h2>
+    <label for="titulo">Título</label>
+    <input id="titulo" name="titulo" maxlength="150" required>
+    <label for="autor">Autor</label>
+    <input id="autor" name="autor" maxlength="100" required>
+    <label for="genero">Género (elige uno o escribe uno nuevo)</label>
+    <input id="genero" name="genero" list="listaGeneros" maxlength="50" required>
+    <datalist id="listaGeneros">
+      <option th:each="g : ${generos}" th:value="${g}"></option>
+    </datalist>
+    <label for="contenido">Texto del libro (una página)</label>
+    <textarea id="contenido" name="contenido" maxlength="20000" required></textarea>
+    <div class="acciones">
+      <button type="button" class="no" onclick="document.getElementById('nuevo').close()">Cancelar</button>
+      <button type="submit" class="ok">Colocar libro</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

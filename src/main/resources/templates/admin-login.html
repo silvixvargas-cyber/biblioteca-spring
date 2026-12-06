@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f1ea;padding:30px;color:#222}
+.caja{max-width:420px;margin:40px auto}
+h1{color:#8a3b12}
+input{padding:9px;font-size:15px;width:100%;box-sizing:border-box;margin-bottom:10px}
+button{padding:9px 22px;border:0;border-radius:6px;background:#8a3b12;color:#fff;font-size:15px;cursor:pointer}
+.err{color:#b00020}
+</style>
+</head>
+<body>
+<div class="caja">
+  <h1>Acceso de administrador</h1>
+  <form th:action="@{/admin/login}" method="post">
+    <input type="password" name="clave" placeholder="Clave" required autofocus>
+    <button type="submit">Entrar</button>
+  </form>
+  <p class="err" th:if="${error}" th:text="${error}"></p>
+  <p><a th:href="@{/}">← Volver a la biblioteca</a></p>
+</div>
+</body>
+</html>
